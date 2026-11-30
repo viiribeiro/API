@@ -1,0 +1,55 @@
+:root {
+  --fundo: #0c1a15;
+  --painel: #153026;
+  --verde: #97ce4c;
+  --texto: #eef6e8;
+  --suave: #a9c4b4;
+  --vivo: #4cc38a;
+  --morto: #e5604d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+a { color: var(--verde); }
+
+.topo { text-align: center; padding: 2.5rem 1rem 1.5rem; border-bottom: 3px solid var(--verde); background: var(--painel); }
+.topo h1 { margin: 0 0 .3rem; color: var(--verde); font-size: clamp(1.7rem, 5vw, 2.6rem); }
+.topo p { margin: 0; color: var(--suave); }
+
+main { max-width: 1000px; margin: 0 auto; padding: 1.5rem; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+.filtros label { display: block; margin-bottom: .3rem; color: var(--suave); }
+input, select {
+  padding: .65rem 1rem; font: inherit; color: var(--texto);
+  background: var(--painel); border: 2px solid var(--verde); border-radius: 10px;
+}
+input { width: 260px; max-width: 100%; }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1rem; }
+.card { background: var(--painel); border-radius: 14px; overflow: hidden; border: 2px solid transparent; }
+.card:hover { border-color: var(--verde); }
+.card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.card div { padding: .7rem .9rem; }
+.card h2 { margin: 0 0 .2rem; font-size: 1.05rem; }
+.card p { margin: 0; color: var(--suave); font-size: .9rem; }
+.ponto { display: inline-block; width: .6rem; height: .6rem; margin-right: .4rem; border-radius: 50%; background: var(--suave); }
+.ponto.vivo { background: var(--vivo); }
+.ponto.morto { background: var(--morto); }
+
+#mensagem { color: var(--suave); min-height: 1.5rem; }
+#mensagem.erro { color: var(--morto); }
+
+.paginacao { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 2rem; }
+.btn {
+  padding: .7rem 1.3rem; font: inherit; font-weight: bold;
+  color: var(--fundo); background: var(--verde); border: 0; border-radius: 10px; cursor: pointer;
+}
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+[hidden] { display: none !important; }
